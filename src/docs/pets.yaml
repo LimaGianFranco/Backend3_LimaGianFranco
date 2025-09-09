@@ -1,0 +1,113 @@
+paths:
+  /pets:
+    get:
+      summary: Obtener todas las mascotas
+      tags: [Pets]
+      responses:
+        "200":
+          description: Lista de mascotas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  payload:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Pet'
+
+    post:
+      summary: Crear una nueva mascota
+      tags: [Pets]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetInput'
+      responses:
+        "200":
+          description: Mascota creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  payload:
+                    $ref: '#/components/schemas/Pet'
+
+  /pets/{pid}:
+    put:
+      summary: Actualizar una mascota
+      tags: [Pets]
+      parameters:
+        - in: path
+          name: pid
+          required: true
+          schema:
+            type: string
+          description: ID de la mascota
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetInput'
+      responses:
+        "200":
+          description: Mascota actualizada
+    delete:
+      summary: Eliminar una mascota
+      tags: [Pets]
+      parameters:
+        - in: path
+          name: pid
+          required: true
+          schema:
+            type: string
+          description: ID de la mascota
+      responses:
+        "200":
+          description: Mascota eliminada
+
+components:
+  schemas:
+    Pet:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 64b8f2f3e3a5e1c8f1234567
+        name:
+          type: string
+          example: Firulais
+        specie:
+          type: string
+          example: Perro
+        birthDate:
+          type: string
+          format: date
+          example: 2020-01-01
+        image:
+          type: string
+          example: /public/img/firulais.jpg
+
+    PetInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Michi
+        specie:
+          type: string
+          example: Gato
+        birthDate:
+          type: string
+          format: date
+          example: 2022-05-01
